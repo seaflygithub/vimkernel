@@ -336,7 +336,7 @@ EOF
 }
 
 rm -rf ~/.vim; mkdir -p ~/.vim 2>/dev/null
-cp -rvf bundle ~/.vim/
+tar -xzvf bundle.tar.gz -C ~/.vim
 
 install_vim
 install_bundle
