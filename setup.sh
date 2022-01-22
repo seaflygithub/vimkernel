@@ -235,9 +235,11 @@ let g:Srcexpl_winHeight = 8
 " // Set 100 ms for refreshing the Source Explorer
 let g:SrcExpl_refreshTime = 600
 " // Set "Enter" key to jump into the exact definition context
-let g:SrcExpl_jumpKey = "<ENTER>"
+""let g:SrcExpl_jumpKey = "<ENTER>"
 " // Set "Space" key for back  the definition context
-let g:SrcExpl_gobackKey = "<SPACE>"
+""let g:SrcExpl_gobackKey = "<SPACE>"
+nmap <C-I> <C-W>j:call g:SrcExpl_Jump()<CR>
+nmap <C-B> :call g:SrcExpl_GoBack()<CR>
 let g:SrcExpl_isUpdateTags = 0
 EOF
 }
