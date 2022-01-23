@@ -45,6 +45,20 @@ function install_ctags()
 	sudo apt-get install -y ctags cscope
 }
 
+function install_plugin_github()
+{
+	dir_cur=`pwd`
+	cd ~/.vim/bundle
+
+	#git clone https://github.com/vim-scripts/cscope_dynamic
+	#set rtp+=${HOME}/.vim/bundle/cscope_dynamic
+
+	#git clone https://github.com/vim-scripts/autoload_cscope.vim
+	#set rtp+=${HOME}/.vim/bundle/autoload_cscope.vim
+
+	cd ${dir_cur}
+}
+
 function install_plugin_bundles()
 {
 
@@ -214,6 +228,15 @@ autocmd VimEnter * :cscope add ./cscope.out
 autocmd VimEnter * :set tags=./tags
 autocmd VimEnter * :let g:LookupFile_TagExpr = '"./filenametags"'
 
+nmap <C-P>s :cs find s <C-R>=expand("<cword>")<CR><CR>
+nmap <C-P>g :cs find g <C-R>=expand("<cword>")<CR><CR>
+nmap <C-P>c :cs find c <C-R>=expand("<cword>")<CR><CR>
+nmap <C-P>t :cs find t <C-R>=expand("<cword>")<CR><CR>
+nmap <C-P>e :cs find e <C-R>=expand("<cword>")<CR><CR>
+nmap <C-P>f :cs find f <C-R>=expand("<cfile>")<CR><CR>
+nmap <C-P>i :cs find i ^<C-R>=expand("<cfile>")<CR>$<CR>
+nmap <C-P>d :cs find d <C-R>=expand("<cword>")<CR><CR>
+
 EOF
 }
 
@@ -345,6 +368,7 @@ install_bundle
 install_ctags
 install_plugin_bundles
 install_plugin_runtimepath
+install_plugin_github
 install_common_vimrc
 install_configure_taglist
 install_configure_sourceexplorer
