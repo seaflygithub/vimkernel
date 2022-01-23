@@ -2,7 +2,7 @@
 
 if [ $# -ne 1 ];then
 	echo "  usage:${0} <project_abs_dir>"
-	echo "example:cd project_dir ; ${0} `pwd`"
+	echo "example:cd project_dir ; ${0} \`pwd\`"
 	exit 1
 fi
 
@@ -11,14 +11,14 @@ dir_projroot="${1}"
 
 #运行vim之前，需要生成cscope.out、tags、filenametags
 cd ${dir_projroot}
-find . -name "*.h" \
+find ./ -name "*.h" \
 	-o -name "*.c" \
 	-o -name "*.txt" \
 	-o -name "*.sh" \
 	-o -name "*.asm" \
 	-o -name "*.lds" \
-	-o -name "*.S" > cscope.files
-cscope -bkq -i cscope.files 2>/dev/null
+	-o -name "*.S" | sort > cscope.files
+cscope -Rbq -i cscope.files
 #ctags -R --c-kinds=+px --fields=+iaS --extra=+q
 ctags -R --c++-kinds=+px --fields=+iaS --extra=+q
 #vim内使用:cs help命令获取find操作帮助
