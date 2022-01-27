@@ -8,10 +8,12 @@ function install_vim()
 function install_bundle()
 {
 	git clone https://github.com/VundleVim/Vundle.vim ~/.vim/bundle/Vundle.vim
+}
+
+function install_config_bundle()
+{
 	cat /dev/null > ~/.vimrc
 	cat >~/.vimrc<<EOF
-
-
 ">>>>>> this is configure for bundle
 set nocompatible              " be iMproved, required
 filetype off                 	     " required
@@ -81,10 +83,18 @@ set rtp+=${HOME}/.vim/bundle/mark.vim
 set rtp+=${HOME}/.vim/bundle/lookupfile
 set rtp+=${HOME}/.vim/bundle/genutils
 set rtp+=${HOME}/.vim/bundle/minibufexpl
-set rtp+=${HOME}/.vim/bundle/omnicppcomplete
-set rtp+=${HOME}/.vim/bundle/omnicppcomplete/autoload/omni
-set rtp+=${HOME}/.vim/bundle/omnicppcomplete/autoload/omni/common
-set rtp+=${HOME}/.vim/bundle/omnicppcomplete/autoload/omni/cpp
+
+set rtp+=${HOME}/.vim/bundle/taglist.vim
+set rtp+=${HOME}/.vim/bundle/nerdtree
+set rtp+=${HOME}/.vim/bundle/SrcExpl
+set rtp+=${HOME}/.vim/bundle/tagbar
+set rtp+=${HOME}/.vim/bundle/rainbow
+set rtp+=${HOME}/.vim/bundle/indentLine/after
+
+"set rtp+=${HOME}/.vim/bundle/omnicppcomplete
+"set rtp+=${HOME}/.vim/bundle/omnicppcomplete/autoload/omni
+"set rtp+=${HOME}/.vim/bundle/omnicppcomplete/autoload/omni/common
+"set rtp+=${HOME}/.vim/bundle/omnicppcomplete/autoload/omni/cpp
 
 EOF
 }
@@ -207,7 +217,7 @@ imap <c-l> <Right>
 EOF
 }
 
-function install_configure_taglist()
+function install_config_taglist()
 {
 	cat >> ~/.vimrc << EOF
 
@@ -240,7 +250,7 @@ nmap <C-P>d :cs find d <C-R>=expand("<cword>")<CR><CR>
 EOF
 }
 
-function install_configure_sourceexplorer()
+function install_config_sourceexplorer()
 {
 	cat >> ~/.vimrc << EOF
 
@@ -267,7 +277,7 @@ let g:SrcExpl_isUpdateTags = 0
 EOF
 }
 
-function install_configure_nerdtree()
+function install_config_nerdtree()
 {
 	cat >> ~/.vimrc << EOF
 
@@ -277,7 +287,7 @@ nnoremap <F2> :NERDTreeToggle<CR>
 EOF
 }
 
-function install_configure_lookupfile()
+function install_config_lookupfile()
 {
 	cat >> ~/.vimrc << EOF
 
@@ -293,7 +303,7 @@ let g:LookupFile_FileFilter = '\.class$\|\.o$\|\.obj$\|\.exe$\|\.jar$\|\.zip$\|\
 EOF
 }
 
-function install_configure_rainbow()
+function install_config_rainbow()
 {
 	cat >> ~/.vimrc << EOF
 
@@ -307,7 +317,7 @@ function install_plugin_rainbow()
 	echo ""
 }
 
-function install_configure_indentline()
+function install_config_indentline()
 {
 	cat >> ~/.vimrc << EOF
 
@@ -319,7 +329,7 @@ let g:indentLine_color_term = 239
 EOF
 }
 
-function install_configure_minibufexpl()
+function install_config_minibufexpl()
 {
 	cat >> ~/.vimrc << EOF
 
@@ -337,7 +347,7 @@ function install_configure_minibufexpl()
 EOF
 }
 
-function install_configure_mark()
+function install_config_mark()
 {
 	cat >> ~/.vimrc << EOF
 
@@ -349,7 +359,7 @@ let g:mapleader = ","
 EOF
 }
 
-function install_configure_comments()
+function install_config_comments()
 {
 	cat >> ~/.vimrc << EOF
 
@@ -360,25 +370,28 @@ function install_configure_comments()
 EOF
 }
 
+#install offline plugins package
 rm -rf ~/.vim; mkdir -p ~/.vim 2>/dev/null
 tar -xzvf bundle.tar.gz -C ~/.vim
 
+#below commented be installed online via github
 install_vim
-install_bundle
+#install_bundle	
+install_config_bundle
 install_ctags
-install_plugin_bundles
+#install_plugin_bundles
 install_plugin_runtimepath
-install_plugin_github
+#install_plugin_github
 install_common_vimrc
-install_configure_taglist
-install_configure_sourceexplorer
-install_configure_nerdtree
-install_configure_lookupfile
-install_configure_rainbow
-install_configure_indentline
-install_configure_minibufexpl
-install_configure_mark
-install_configure_comments
+install_config_taglist
+install_config_sourceexplorer
+install_config_nerdtree
+install_config_lookupfile
+install_config_rainbow
+install_config_indentline
+install_config_minibufexpl
+install_config_mark
+install_config_comments
 
 sudo cp -v vim_*.sh /usr/bin/
 sudo chmod 755 /usr/bin/vim_*.sh
