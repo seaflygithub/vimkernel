@@ -1,5 +1,12 @@
 #!/bin/bash
 
+function check_network()
+{
+	host www.bing.com 1>/dev/null 2>/dev/null
+	ret=$?
+	return ${ret}
+}
+
 function install_vim()
 {
 	sudo apt-get install -y vim vim-gtk3
