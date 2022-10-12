@@ -2,7 +2,7 @@
 
 function install_vim()
 {
-	sudo apt-get install -y vim
+	sudo apt-get install -y vim vim-gtk3
 }
 
 function install_bundle()
