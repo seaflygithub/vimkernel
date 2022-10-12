@@ -9,12 +9,24 @@ function check_network()
 
 function install_vim()
 {
-	sudo apt-get install -y vim vim-gtk3
+	ret=check_network
+
+	if [ ${ret} -eq 0 ];then
+		sudo apt-get install -y vim vim-gtk3
+	else
+		echo "Error:install_vim() Invalid network connection"
+	fi
 }
 
 function install_bundle()
 {
-	git clone https://github.com/VundleVim/Vundle.vim ~/.vim/bundle/Vundle.vim
+	ret=check_network
+
+	if [ ${ret} -eq 0 ];then
+		git clone https://github.com/VundleVim/Vundle.vim ~/.vim/bundle/Vundle.vim
+	else
+		echo "Error:install_bundle() Invalid network connection"
+	fi
 }
 
 function install_config_bundle()
@@ -51,7 +63,13 @@ EOF
 
 function install_ctags()
 {
-	sudo apt-get install -y ctags cscope
+	ret=check_network
+
+	if [ ${ret} -eq 0 ];then
+		sudo apt-get install -y ctags cscope
+	else
+		echo "Error:install_ctags()Invalid network connection"
+	fi
 }
 
 function install_plugin_github()
