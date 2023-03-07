@@ -1,5 +1,26 @@
 #!/bin/bash
 
+# check if returns not be expect value, will exit script
+# ${1}=caller line
+# ${2}=return value
+# ${3}=expect value
+function check_retnot_exit()
+{
+	# target caller line
+	callerline=${1}
+
+	# return integer value
+	rv=${2}
+
+	# expect integer value (0,1,...,etc)
+	ev=${3}
+
+	if [ ${rv} -ne ${ev} ];then
+		echo "err:line:${callerline} failed"
+		exit 1
+	fi
+}
+
 function check_network()
 {
 	host www.bing.com 1>/dev/null 2>/dev/null
@@ -9,24 +30,12 @@ function check_network()
 
 function install_vim()
 {
-	ret=check_network
-
-	if [ ${ret} -eq 0 ];then
-		sudo apt-get install -y vim vim-gtk3
-	else
-		echo "Error:install_vim() Invalid network connection"
-	fi
+	sudo apt-get install -y vim vim-gtk3
 }
 
 function install_bundle()
 {
-	ret=check_network
-
-	if [ ${ret} -eq 0 ];then
-		git clone https://github.com/VundleVim/Vundle.vim ~/.vim/bundle/Vundle.vim
-	else
-		echo "Error:install_bundle() Invalid network connection"
-	fi
+	git clone https://github.com/VundleVim/Vundle.vim ~/.vim/bundle/Vundle.vim
 }
 
 function install_config_bundle()
@@ -63,13 +72,7 @@ EOF
 
 function install_ctags()
 {
-	ret=check_network
-
-	if [ ${ret} -eq 0 ];then
-		sudo apt-get install -y ctags cscope
-	else
-		echo "Error:install_ctags()Invalid network connection"
-	fi
+	sudo apt-get install -y ctags cscope
 }
 
 function install_plugin_github()
@@ -400,23 +403,53 @@ rm -rf ~/.vim; mkdir -p ~/.vim 2>/dev/null
 tar -xzvf bundle.tar.gz -C ~/.vim
 
 #below commented be installed online via github
+check_network
+check_retnot_exit ${LINENO} $? 0
+
 install_vim
+check_retnot_exit ${LINENO} $? 0
+
 #install_bundle	
 install_config_bundle
+check_retnot_exit ${LINENO} $? 0
+
 install_ctags
+check_retnot_exit ${LINENO} $? 0
+
 #install_plugin_bundles
 install_plugin_runtimepath
+check_retnot_exit ${LINENO} $? 0
+
 #install_plugin_github
 install_common_vimrc
+check_retnot_exit ${LINENO} $? 0
+
 install_config_taglist
+check_retnot_exit ${LINENO} $? 0
+
 install_config_sourceexplorer
+check_retnot_exit ${LINENO} $? 0
+
 install_config_nerdtree
+check_retnot_exit ${LINENO} $? 0
+
 install_config_lookupfile
+check_retnot_exit ${LINENO} $? 0
+
 install_config_rainbow
+check_retnot_exit ${LINENO} $? 0
+
 install_config_indentline
+check_retnot_exit ${LINENO} $? 0
+
 install_config_minibufexpl
+check_retnot_exit ${LINENO} $? 0
+
 install_config_mark
+check_retnot_exit ${LINENO} $? 0
+
 install_config_comments
+check_retnot_exit ${LINENO} $? 0
 
 sudo cp -v vim_*.sh /usr/bin/
 sudo chmod 755 /usr/bin/vim_*.sh
