@@ -18,7 +18,22 @@ bash setup.sh
 ## 载入工程文件
 
 1、**生成工程文件**\
-进入源代码顶层目录，然后执行 ``` vim_project_generator.sh `pwd` ```即可生成工程文件，工程文件就存放在此顶层目录.
+进入源代码顶层目录，然后执行
+
+```bash
+vim_project_generator.sh `pwd`
+```
+
+即可生成工程文件，工程文件就存放在此顶层目录(cscope, tags, filenametags).
+- cscope,tags 主要用于查找标签定义（如函数、变量、宏等）
+- filenametags 主要用于全局文件查找,cscope也能查找全局文件
+
+
+清理vimkernel产生的这些文件，直接用如下命令：
+```bash
+vim_project_generator.sh clean `pwd`
+```
+
 
 2、**载入工程文件**\
 直接在源代码顶层目录，直接启动vim，并打开顶层任意一个文本文件（非工程文件即可），即可自动载入工程文件。注意，这个文本文件将是后续某些操作的基础文件，用来定位顶层目录。
