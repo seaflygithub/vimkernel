@@ -70,7 +70,7 @@ PS：打开顶层任意一个文本文件，主要是用来作为首个文件索
 cp  -rpf  linux-kernel-4.15.0  linux-kernel-4.15.0-readonly
 cp  -rpf  linux-kernel-4.15.0  linux-kernel-4.15.0-debug
 cd  linux-kernel-4.15.0-readonly/
-vim_project_generator  `pwd`    #生成vimkernel所需的工程文件
+vim_project_generator.sh  `pwd`    #生成vimkernel所需的工程文件
 vim  Makefile  #打开顶层目录任意一个文本文件,至此,该工程专门用来阅读代码
 ```
 
