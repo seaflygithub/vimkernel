@@ -48,6 +48,37 @@ vim_project_generator.sh clean `pwd`
 
 ## 常用文件操作
 
+下面将以问题引导或者实际使用场景来做介绍。
+
+## 如何启用vimkernel？
+
+- （1）cd命令进入工程源码顶层目录，然后执行：
+```bash
+vim_project_generator.sh `pwd`
+```
+
+- （2）确保当前在工程源代码顶层目录，然后打开当前目录下任意一个文本文件（没有就新建）
+```bash
+vim readme.txt
+```
+
+PS：打开顶层任意一个文本文件，主要是用来作为首个文件索引，后续会依赖这个文件索引。
+
+至此，vimkernel就已经自动载入了 cscope 等相关文件。接下来就可以后续的浏览代码用了。对于大工程，建议专门拷贝一个工程副本，来专门作为只读代码来阅读代码。对代码的改动在另外一个工程中。
+比如我手头上有一个 linux-kernel-4.15.0 文件夹，这是一个内核源代码顶层目录，执行如下操作：
+```bash
+cp  -rpf  linux-kernel-4.15.0  linux-kernel-4.15.0-readonly
+cp  -rpf  linux-kernel-4.15.0  linux-kernel-4.15.0-debug
+cd  linux-kernel-4.15.0-readonly/
+vim_project_generator  `pwd`    #生成vimkernel所需的工程文件
+vim  Makefile  #打开顶层目录任意一个文本文件,至此,该工程专门用来阅读代码
+```
+
+注意事项：
+- （1）大工程建议另外整一个readonly副本，因为大工程在执行 vim_project_generator.sh 脚本时比较慢；
+- （2）小工程可以阅读和编辑都在同一个目录，无需创建副本。
+- （3）小工程如果新增代码或者修改代码等操作，确保在每次启用vim之前，执行一次 vim_project_generator.sh 脚本来更新工程。
+
 ### 通过目录树打开指定文件
 
 - 1.显示目录树：（直接按F2）
