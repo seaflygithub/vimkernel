@@ -46,6 +46,9 @@ function install_config_bundle()
 set nocompatible              " be iMproved, required
 filetype off                 	     " required
 
+set nocompatible              " be iMproved, required
+filetype plugin on
+
 " set the runtime path to include Vundle and initialize
 set rtp+=~/.vim/bundle/Vundle.vim
 call vundle#begin()
@@ -117,12 +120,8 @@ set rtp+=${HOME}/.vim/bundle/nerdtree
 set rtp+=${HOME}/.vim/bundle/SrcExpl
 set rtp+=${HOME}/.vim/bundle/tagbar
 set rtp+=${HOME}/.vim/bundle/rainbow
-set rtp+=${HOME}/.vim/bundle/indentLine/after
-
-"set rtp+=${HOME}/.vim/bundle/omnicppcomplete
-"set rtp+=${HOME}/.vim/bundle/omnicppcomplete/autoload/omni
-"set rtp+=${HOME}/.vim/bundle/omnicppcomplete/autoload/omni/common
-"set rtp+=${HOME}/.vim/bundle/omnicppcomplete/autoload/omni/cpp
+set rtp+=${HOME}/.vim/bundle/indentLine
+set rtp+=${HOME}/.vim/bundle/code_complete
 
 EOF
 }
@@ -262,9 +261,10 @@ let Tlist_Use_Right_Window = 1
 
 "autocmd 事件参数 匹配模式 :需要执行的命令、函数或脚本
 "下列意思是，在启动vim时，自动执行指定命令"
-autocmd VimEnter * :cscope add ./cscope.out
-autocmd VimEnter * :set tags=./tags
-autocmd VimEnter * :let g:LookupFile_TagExpr = '"./filenametags"'
+autocmd VimEnter * :cscope add cscope.out
+autocmd VimEnter * :set tags=tags
+autocmd VimEnter * :set tags+=${HOME}/.vim/systags
+autocmd VimEnter * :let g:LookupFile_TagExpr = '"filenametags"'
 
 nmap <C-P>s :cs find s <C-R>=expand("<cword>")<CR><CR>
 nmap <C-P>g :cs find g <C-R>=expand("<cword>")<CR><CR>
@@ -381,7 +381,7 @@ function install_config_mark()
 
 " 功能: 代码高亮标签标注
 " 地址: https://github.com/Tuxdude/mark.vim
-" 用法: 命令模式下输入 ,m即可标注，再输入,m即可取消标注
+" 用法: 命令模式下光标选中或停留在某个单词或词块上, 输入【,m】即可标注，相同词块再输入【,m】即可取消标注
 let g:mapleader = ","
 
 EOF
@@ -394,6 +394,43 @@ function install_config_comments()
 " 功能: 代码批量注释插件
 " 地址: https://github.com/sudar/comments.vim
 " 用法: <Ctrl-c>注释, <Ctrl-x>取消注释
+
+EOF
+}
+
+function install_config_code_complete()
+{
+	cat >> ~/.vimrc << EOF
+
+"插件: code_complete
+"功能: 快速编辑代码
+"用法: 快速建立main函数: 输入main后紧接着按<tab>键
+"用法: 头文件插入预编译: 输入ff后紧接着按<tab>键
+"用法: 快速插入系统头文件: is<tab>
+"用法: 快速插入自定义头文件: in<tab>
+"用法: 快速插入if条件: ife3<tab>
+"用法: 快速插入switch条件: switch3<tab>
+"用法: 快速插入while循环: while<tab>
+"用法: 快速插入for循环: for<tab>
+"用法: 函数参数补齐提示: 如输入【被调用函数名(】紧接着按<tab>键
+"用法: 函数快速定义: 如输入【f3】<tab>表示定义一个三个参数函数
+"用法: 快速切换目标: 插入模式下按<tab>键快速切换
+
+EOF
+}
+
+function install_config_omnicppcomplete()
+{
+	mv  -v   ${HOME}/.vim/bundle/omnicppcomplete-0.41/after \
+			 ${HOME}/.vim/
+	mv  -v   ${HOME}/.vim/bundle/omnicppcomplete-0.41/autoload \
+			 ${HOME}/.vim/
+	rm  -rf  ${HOME}/.vim/bundle/omnicppcomplete-0.41
+
+	cat >> ~/.vimrc << EOF
+
+" 插件: omnicppcomplete
+" 功能: 主要用该插件的结构体成员补全功能
 
 EOF
 }
@@ -449,6 +486,12 @@ install_config_mark
 check_retnot_exit ${LINENO} $? 0
 
 install_config_comments
+check_retnot_exit ${LINENO} $? 0
+
+install_config_code_complete
+check_retnot_exit ${LINENO} $? 0
+
+install_config_omnicppcomplete
 check_retnot_exit ${LINENO} $? 0
 
 sudo cp -v vim_*.sh /usr/bin/

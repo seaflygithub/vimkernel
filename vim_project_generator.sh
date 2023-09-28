@@ -30,8 +30,13 @@ function project_generate4ctags()
 {
 	cd ${dir_projroot}
 	#运行vim之前，需要生成cscope.out、tags、filenametags
-	#ctags -R --c-kinds=+px --fields=+iaS --extra=+q
-	ctags -R --c++-kinds=+px --fields=+iaS --extra=+q
+
+	# create project tags
+	ctags -R --c++-kinds=+px --fields=+iaS --extras=+fq --excmd=p
+
+	# create system tags
+	ctags -R --c++-kinds=+px --fields=+iaS --extras=+fq --excmd=p \
+		-f ~/.vim/systags /usr/include /usr/local/include
 }
 
 function project_generate4lookupfile()
@@ -69,6 +74,7 @@ fi
 
 echo "call project_cleanold ..."
 project_cleanold
+# /usr/bin/vim_tags2path.run 1 ${dir_projroot}
 echo "call project_cleanold complete!" 
 
 echo "call project_generate4cscope ..."
@@ -77,6 +83,7 @@ echo "call project_generate4cscope complete!"
 
 echo "call project_generate4ctags ..."
 project_generate4ctags
+# /usr/bin/vim_tags2path.run 0 ${dir_projroot}
 echo "call project_generate4ctags complete!" 
 
 echo "call project_generate4lookupfile ..."
