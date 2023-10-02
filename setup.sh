@@ -266,14 +266,15 @@ autocmd VimEnter * :set tags=tags
 autocmd VimEnter * :set tags+=${HOME}/.vim/systags
 autocmd VimEnter * :let g:LookupFile_TagExpr = '"filenametags"'
 
-nmap <C-P>s :cs find s <C-R>=expand("<cword>")<CR><CR>
-nmap <C-P>g :cs find g <C-R>=expand("<cword>")<CR><CR>
-nmap <C-P>c :cs find c <C-R>=expand("<cword>")<CR><CR>
-nmap <C-P>t :cs find t <C-R>=expand("<cword>")<CR><CR>
-nmap <C-P>e :cs find e <C-R>=expand("<cword>")<CR><CR>
-nmap <C-P>f :cs find f <C-R>=expand("<cfile>")<CR><CR>
-nmap <C-P>i :cs find i ^<C-R>=expand("<cfile>")<CR>$<CR>
-nmap <C-P>d :cs find d <C-R>=expand("<cword>")<CR><CR>
+
+"nmap <C-P>s :cs find s <C-R>=expand("<cword>")<CR><CR>
+"nmap <C-P>g :cs find g <C-R>=expand("<cword>")<CR><CR>
+"nmap <C-P>c :cs find c <C-R>=expand("<cword>")<CR><CR>
+"nmap <C-P>t :cs find t <C-R>=expand("<cword>")<CR><CR>
+"nmap <C-P>e :cs find e <C-R>=expand("<cword>")<CR><CR>
+"nmap <C-P>f :cs find f <C-R>=expand("<cfile>")<CR><CR>
+"nmap <C-P>i :cs find i ^<C-R>=expand("<cfile>")<CR>$<CR>
+"nmap <C-P>d :cs find d <C-R>=expand("<cword>")<CR><CR>
 
 EOF
 }

@@ -1,0 +1,22 @@
+{
+    "input_find_types" : [
+        "   -name '*.c'",
+        "-o -name '*.h'",
+        "-o -name '*.S'",
+        "-o -name '*.lds'"
+    ],
+
+    "input_directories": [
+        "."
+    ],
+
+    "shell_commands" : [
+        "echo '!_TAG_FILE_SORTED  2  /2=foldcase' > filenametags",
+        "find input_directories input_find_types -type f | sort -f >> filenametags",
+        "find input_directories input_find_types | sort > cscope.files",
+        "cscope -Rbq -i cscope.files",
+        "ctags -R --c++-kinds=+px --fields=+iaS --extras=+fq --excmd=p -f tags input_directories"
+    ],
+
+    "output_project_files" : "tags filenametags* cscope.out cscope.out.* cscope.files"
+}
