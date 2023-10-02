@@ -1,83 +1,58 @@
 # 获取和安装vimkernel
 
-## Clone
+## 下载
 
 ```bash
 git clone https://gitee.com/SeaflyGitee/vimkernel
 ```
 
-## install
+## 安装
 
 ```bash
 cd vimkernel
 bash setup.sh
 ```
 
+
+## 快速体验
+
+1、**生成工程文件**: 首先进入到源代码所在根目录,然后执行如下命令。
+下面命令的含义是：
+- 【-t "*.c *.h *.S *.lds"】表示要检索所有这些类型的文件。
+- 【-d "."】表示在当前目录检索,如果还有其他目录,在引号内追加其他目录,空格分隔。通常在阅读编辑应用层代码时，需要追加其他比如C标准库目录【-d ". /usr/include /usr/local/include"】。
+- 【-g 4 】表示把所有待检索文件平摊成4份来同时进行，以提高工程文件生成速度，数字越大，平摊越多，最多建议不超过【 cpuCores x 2 】。如果你的目标代码量很少，一般填1就够了，如果像Linux内核这种大代码量的，就需要填大一点，比如我在x86虚拟Linux里的CPU核数分配的4核，所以一般我的该参数填8即可。填太大了没意义，不仅起不到提速效果，甚至还过多占用CPU资源导致电脑卡顿。
+- 最后，命令执行完之后，会在当前目录生成 ```vim_project``` 目录，该目录里存放工程所需要的各种文件。
+
+```bash
+vim_project_update.run -d "." -t "*.c *.h *.S *.lds" -g 4
+```
+
+
+2、**打开vim，载入工程文件**: 使用如下命令，即可载入前面生成好的工程文件，末尾的【 ```-S vim_project/vim_session.vim``` 】可有可无。
+其中，```vim_session.vim``` 是退出vim时自动保存的vim会话布局文件，即保留着上一次打开vim的页面布局。
+所以首次打开vim时不存在这个文件，该选项是可选项。
+
+```bash
+vim -s vim_project/vim_project_preload.vim  -S vim_project/vim_session.vim
+```
+
+3、**使用cscope和ctags功能浏览代码**
+
+4、**更改代码，更新工程，重载工程**：比如我们新增了文件或者更改了代码，
+需要更新工程，还是执行上次的命令【 ```vim_project_update.run``` 】，
+执行完成之后，可以通过下面两种方式载入工程：
+- （1）在不退出vim的情况下，Normal模式下执行【 ```:VimProjectReload``` 】命令，就会自动重新载入刚刚重新生成的工程。但是前后更i性能工程的参数 -g 选项值都必须要一样。否则采用下面另一种方式重新载入。
+- （2）另一种方式是退出了vim，然后重新载入，和普通退出vim不一样，本环境下退出vim会在 ```vim_project``` 目录下自动保存当前的会话文件，也就是当前的vim编辑窗口布局等信息，因此退出vim再次打开时，需要载入这个保存的会话信息，命令参数如下：
+
+```bash
+vim -s  vim_project/vim_project_preload.vim  -S  vim_project/vim_session.vim
+```
+
+
 # 常用操作说明
 
-## 载入工程文件
-
-1、**生成工程文件**\
-进入源代码顶层目录，然后执行
-
-```bash
-vim_project_generator.sh `pwd`
-```
-
-即可生成工程文件，工程文件就存放在此顶层目录(cscope, tags, filenametags).
-- cscope,tags 主要用于查找标签定义（如函数、变量、宏等）
-- filenametags 主要用于全局文件查找,cscope也能查找全局文件
-
-
-清理vimkernel产生的这些文件，直接用如下命令：
-```bash
-vim_project_generator.sh clean `pwd`
-```
-
-
-2、**载入工程文件**\
-直接在源代码顶层目录，直接启动vim，并打开顶层任意一个文本文件（非工程文件即可），即可自动载入工程文件。注意，这个文本文件将是后续某些操作的基础文件，用来定位顶层目录。
-
-- 1、进入源码顶层目录
-- 2、执行脚本自动生成工程文件（vim_project_generator.sh `pwd`）
-- 3、使用vim随便打开一个工程顶层目录下的文本文件（必须）
-- 4、上一步是为了触发vim自动加载前面生成的工程文件
-- 5、至此，你就可以使用vim很多操作了，下面将详细介绍各个常用操作
-
-![images](images/20221012173350.gif)
 
 ## 常用文件操作
-
-下面将以问题引导或者实际使用场景来做介绍。
-
-## 如何启用vimkernel？
-
-- （1）cd命令进入工程源码顶层目录，然后执行：
-```bash
-vim_project_generator.sh `pwd`
-```
-
-- （2）确保当前在工程源代码顶层目录，然后打开当前目录下任意一个文本文件（没有就新建）
-```bash
-vim readme.txt
-```
-
-PS：打开顶层任意一个文本文件，主要是用来作为首个文件索引，后续会依赖这个文件索引。
-
-至此，vimkernel就已经自动载入了 cscope 等相关文件。接下来就可以后续的浏览代码用了。对于大工程，建议专门拷贝一个工程副本，来专门作为只读代码来阅读代码。对代码的改动在另外一个工程中。
-比如我手头上有一个 linux-kernel-4.15.0 文件夹，这是一个内核源代码顶层目录，执行如下操作：
-```bash
-cp  -rpf  linux-kernel-4.15.0  linux-kernel-4.15.0-readonly
-cp  -rpf  linux-kernel-4.15.0  linux-kernel-4.15.0-debug
-cd  linux-kernel-4.15.0-readonly/
-vim_project_generator.sh  `pwd`    #生成vimkernel所需的工程文件
-vim  Makefile  #打开顶层目录任意一个文本文件,至此,该工程专门用来阅读代码
-```
-
-注意事项：
-- （1）大工程建议另外整一个readonly副本，因为大工程在执行 vim_project_generator.sh 脚本时比较慢；
-- （2）小工程可以阅读和编辑都在同一个目录，无需创建副本。
-- （3）小工程如果新增代码或者修改代码等操作，确保在每次启用vim之前，执行一次 vim_project_generator.sh 脚本来更新工程。
 
 ### 通过目录树打开指定文件
 
