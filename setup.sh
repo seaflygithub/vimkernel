@@ -1,5 +1,14 @@
 #!/bin/bash
 
+SUDO="sudo"
+
+function check_permission()
+{
+	if [ ${UID} -eq 0 ];then
+		SUDO=
+	fi
+}
+
 # check if returns not be expect value, will exit script
 # ${1}=caller line
 # ${2}=return value
@@ -30,7 +39,7 @@ function check_network()
 
 function install_vim()
 {
-	sudo apt-get install -y vim vim-gtk3
+	${SUDO} apt-get install -y vim vim-gtk3
 }
 
 function install_bundle()
@@ -75,7 +84,7 @@ EOF
 
 function install_ctags()
 {
-	sudo apt-get install -y ctags cscope
+	${SUDO} apt-get install -y ctags cscope
 }
 
 function install_plugin_github()
@@ -261,10 +270,22 @@ let Tlist_Use_Right_Window = 1
 
 "autocmd 事件参数 匹配模式 :需要执行的命令、函数或脚本
 "下列意思是，在启动vim时，自动执行指定命令"
-autocmd VimEnter * :cscope add cscope.out
-autocmd VimEnter * :set tags=tags
-autocmd VimEnter * :set tags+=${HOME}/.vim/systags
-autocmd VimEnter * :let g:LookupFile_TagExpr = '"filenametags"'
+"autocmd VimEnter * :cscope add cscope.out
+"autocmd VimEnter * :set tags=tags
+"autocmd VimEnter * :set tags+=${HOME}/.vim/systags
+"autocmd VimEnter * :let g:LookupFile_TagExpr = '"filenametags"'
+
+"退出vim编辑器时,根据是否创建工程来决定是否保存会话文件
+function! DirectoryExists(directory)
+    let l:directory = fnamemodify(a:directory, ':p')
+    return isdirectory(l:directory) == 1
+endfunction
+"set sessionoptions=buffers,curdir,resize,folds,tabpages
+let vim_workdir = 'vim_project'
+"如果存在此目录,才保存相关的会话文件
+if DirectoryExists(vim_workdir)
+	autocmd VimLeave * mks! vim_project/vim_session.vim
+endif
 
 
 "nmap <C-P>s :cs find s <C-R>=expand("<cword>")<CR><CR>
@@ -444,6 +465,8 @@ tar -xzvf bundle.tar.gz -C ~/.vim
 check_network
 check_retnot_exit ${LINENO} $? 0
 
+check_permission
+
 install_vim
 check_retnot_exit ${LINENO} $? 0
 
@@ -495,6 +518,6 @@ check_retnot_exit ${LINENO} $? 0
 install_config_omnicppcomplete
 check_retnot_exit ${LINENO} $? 0
 
-sudo cp -v vim_*.sh /usr/bin/
-sudo chmod 755 /usr/bin/vim_*.sh
+gcc -g vim_project_update.c -o vim_project_update.run -lpthread && \
+	${SUDO} mv -v vim_project_update.run /usr/bin/
 
