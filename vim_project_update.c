@@ -451,14 +451,14 @@ int update_vimscript(void)
 			fprintf(fp_preload, ":cscope add %s\n", sub_name);
 		}
 
-
+		// patch for SrcExpl
 		fprintf(fp_reload, "\tset tags=\n");
 		fprintf(fp_preload, ":set tags=\n");
 		for (int grp_idx = 0; grp_idx < g_input_group_count; grp_idx++)
 		{
 			memset(sub_name, 0, sizeof(sub_name));
 			filename_wildcard(sub_name, sizeof(sub_name), 
-					g_group_count_digit, grp_idx, "vim_project/output_ctags_", "", "");
+					g_group_count_digit, grp_idx, "output_ctags_", "", "");
 			fprintf(fp_reload, "\tset tags+=%s\n", sub_name);
 			fprintf(fp_preload, ":set tags+=%s\n", sub_name);
 		}
@@ -509,6 +509,10 @@ int update_vimscript(void)
 		ret = system(cmd);
 	}
 	system("rm -rf vim_project/output_filenametag_*");
+
+	// patch for SrcExpl
+	system("mv -v vim_project/output_ctags_* ./");
+
 	return ret;
 }
 
@@ -658,7 +662,10 @@ void *thread_filenametags(void *arg)
 
 void output_files_clean(void)
 {
-	system("rm -rf	vim_project");
+	system("rm -rf	vim_project/*");
+
+	// patch for SrcExpl
+	system("rm -rf	output_ctags_*");
 }
 
 int strlen_espace(const char *types)
@@ -779,9 +786,11 @@ int main(int argc, char *argv[])
 
 	if (opt_clean) {
 		output_files_clean();
+		system("rm -rf	vim_project");
 		goto main_exit;
 	}
 
+	output_files_clean();
 	gettimeofday(&timestart, NULL);
 	ret = init_environment();
 	if (ret < 0) {

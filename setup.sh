@@ -307,16 +307,8 @@ function install_config_sourceexplorer()
 
 ">>>>>> Source Explorer Setting
 nmap <F4> :SrcExplToggle<CR>
- "control+h进入左边的窗口
-nmap <C-H> <C-W>h
- "control+j进入下边的窗口
-nmap <C-J> <C-W>j
-"control+k进入上边的窗口
-nmap <C-K> <C-W>k
-"control+l进入右边的窗口
-nmap <C-L> <C-W>l
 let g:Srcexpl_winHeight = 8
-" // Set 100 ms for refreshing the Source Explorer
+" // Set 600 ms for refreshing the Source Explorer
 let g:SrcExpl_refreshTime = 600
 " // Set "Enter" key to jump into the exact definition context
 ""let g:SrcExpl_jumpKey = "<ENTER>"
@@ -325,6 +317,7 @@ let g:SrcExpl_refreshTime = 600
 nmap <C-I> <C-W>j:call g:SrcExpl_Jump()<CR>
 nmap <C-B> :call g:SrcExpl_GoBack()<CR>
 let g:SrcExpl_isUpdateTags = 0
+
 EOF
 }
 
