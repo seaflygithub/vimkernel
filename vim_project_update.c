@@ -662,7 +662,8 @@ void *thread_filenametags(void *arg)
 
 void output_files_clean(void)
 {
-	system("rm -rf	vim_project/*");
+	system("rm -rf	vim_project/input_*");
+	system("rm -rf	vim_project/output_*");
 
 	// patch for SrcExpl
 	system("rm -rf	output_ctags_*");
@@ -791,6 +792,7 @@ int main(int argc, char *argv[])
 	}
 
 	output_files_clean();
+
 	gettimeofday(&timestart, NULL);
 	ret = init_environment();
 	if (ret < 0) {
@@ -824,6 +826,15 @@ int main(int argc, char *argv[])
     
 	release_environment();
 	ret = update_vimscript();
+
+	/**
+	 * Fix VimLeave save session error
+	 *
+	 * Error info such as:
+	 * Error detected while processing VimLeave Auto commands for "*":
+	 * E190: Cannot open "vim_project/vim_session.vim" for writing
+	 */
+	system("chmod 777 vim_project/vim_session.vim");
 
 	gettimeofday(&timeend, NULL);
 	long elapsed_us = 
