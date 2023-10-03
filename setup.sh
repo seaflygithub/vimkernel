@@ -280,11 +280,12 @@ function! DirectoryExists(directory)
     let l:directory = fnamemodify(a:directory, ':p')
     return isdirectory(l:directory) == 1
 endfunction
+
 "set sessionoptions=buffers,curdir,resize,folds,tabpages
 let vim_workdir = 'vim_project'
 "如果存在此目录,才保存相关的会话文件
 if DirectoryExists(vim_workdir)
-	autocmd VimLeave * mks! vim_project/vim_session.vim
+	autocmd VimLeave * :mks! vim_project/vim_session.vim
 endif
 
 
