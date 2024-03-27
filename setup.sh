@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# such as version is "22" of Ubuntu 22.04.4 LTS
+os_release_version=`cat /etc/issue | awk -F ' ' '{print$2}' | awk -F '.' '{print$1}'`
+
 # check if returns not be expect value, will exit script
 # ${1}=caller line
 # ${2}=return value
@@ -75,7 +78,20 @@ EOF
 
 function install_ctags()
 {
-	sudo apt-get install -y ctags cscope
+	if [ -z ${os_release_version} ];then
+		echo "Can not get os version from /etc/issue"
+		echo "No such file"
+		exit 1
+	fi
+
+	if [ ${os_release_version} -lt 18 ];then
+		sudo apt-get install -y ctags cscope
+
+	elif [ ${os_release_version} -lt 20 ];then
+		sudo apt-get install -y exuberant-ctag cscope
+	else
+		sudo apt-get install -y univeral-ctags cscope
+	fi
 }
 
 function install_plugin_github()
